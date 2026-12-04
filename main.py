@@ -34,7 +34,7 @@ questions = [
     Question(
         question="1. What is 2 to the power of 8?",
         answers=["1024", "2048", "4096", "256"],
-        correct_answer="1024", ),
+        correct_answer="256", ),
     Question(
         question="2. Which is better?",
         answers=["Pancakes", "Waffles", "Bagel", "Toast"],
@@ -48,22 +48,22 @@ questions = [
         answers=["Math", "English", "Spanish", "Social Studies"],
         correct_answer="Social Studies", ),
     Question(
-        question="5. What Color is the sky in Colorodo America at 12:01 pm January the 3rd?",
-        answers=["Blue", "Black*", "Red", "What kind of question is this??????"],
+        question="What is the typical color of the sky",
+        answers=["Blue", "Black", "Red", "?"],
         correct_answer="Blue", ), ]
 # the index function, a common fundemental function used to generate the page. By default it generates the main page
 @route
 def index(state: State) -> Page:
     content = [
         # a header of the page, used to query the user to identify if the user wishes to start the quiz
-        Header("5th Grade Knowledge Trivia Quiz"), "Would you like to start the 5-question quiz?",
+        Header("5th Grade Knowledge Trivia Quiz"), "\nWould you like to start the 5-question quiz?\n",
     ]
     # an if statement that tracks if the user has played the game yet. If they have it will difplay their score out of 5
     if state.has_played:
-        score_text = f"Last attempt score: {state.last_score} / {len(questions)}"
+        score_text = f"Last attempt score: \n{state.last_score} / {len(questions)}\n"
     # upon the situation that there is no previous playthrough it will show this text instead.
     else:
-        score_text = "Last attempt score: No attempts yet."
+        score_text = "Last attempt score: \nNo attempts yet.\n"
     # a set of appends that add the score and buttons, should be self explanatory honestly. 
     content.append(score_text)
     content.append(Button("Start Quiz", "start_quiz"))
@@ -93,9 +93,33 @@ def show_question(state: State) -> Page:
     # will be relavent when the submit answer function is done being coded.
     # Note: update this documentation when that is working. 
     for choice in current_question.answers:
-        content.append(
-            Button(choice, "submit_answer", arguments={"selected": choice})
-        )
+        if choice == "Blue":
+            btn = Button(
+                choice,
+                "submit_answer",
+                arguments={"selected": choice},
+                style_background_color="blue",
+                style_color="white",
+            )
+        elif choice == "Red":
+            btn = Button(
+                choice,
+                "submit_answer",
+                arguments={"selected": choice},
+                style_background_color="red",
+                style_color="white",
+            )
+        elif choice == "Black":
+            btn = Button(
+                choice,
+                "submit_answer",
+                arguments={"selected": choice},
+                style_background_color="black",
+                style_color="white",
+            )
+        else:
+            btn = Button(choice, "submit_answer", arguments={"selected": choice})
+        content.append(btn)
     # return statement bellow updates the page
     return Page(state, content) # if you don't know what this return statement does at this point, give up understanding the code
 # holy hell this is function is gonna be the death of me debugging this crap has taken until 1:06 pm the day its due FAH.
@@ -119,9 +143,9 @@ def results(state: State) -> Page:
     return Page(
         state,
         [
-            Header("Quiz Complete!"),
-            f"You scored {state.current_score} out of {len(questions)}.",
-            Button("Back to Main Page", "index"),
+            Header("Quiz Complete!\n"),
+            f"\nYou scored {state.current_score} out of {len(questions)}.\n",
+            Button("Back to Main Page\n", "index"),
         ],
     )
 # credits page. I shouldn't have to document this but there are instructions on soap bottles soooooo
@@ -133,10 +157,10 @@ def credits(state: State) -> Page:
     return Page(
         state,
         [
-            Header("Credits"),
-            "Created by: William Kent",
-            "Built with the Python Drafter Library.",
-            Button("Back to Main Page", "index"),
+            Header("Credits\n"),
+            "Created by: William Kent\n",
+            "Built with the Python Drafter Library.\n",
+            Button("Back to Main Page\n", "index"),
         ],
     )
 # please work this time
